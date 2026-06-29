@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plataforma Interactiva de Ventas — LinkCenter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:    #C9A96E;
+    --gold-lt: #E5C998;
+    --dark:    #0A0E1A;
+    --dark2:   #0F1525;
+    --dark3:   #141C32;
+    --slate:   #8A8FA0;
+    --light:   #F0EDE8;
+    --white:   #FFFFFF;
+    --accent:  #D4B896;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F3EF;
+    color: var(--dark);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── PÁGINA ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 4mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  /* ══════════════════════════════════════════════
+     PORTADA
+  ══════════════════════════════════════════════ */
+  .cover {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 297mm;
+    padding: 0;
+    position: relative;
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cover-grad {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+
+  .cover-line-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 40mm;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .cover-title {
+    font-family: 'Cinzel', serif;
+    font-size: 30pt;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .cover-title span { color: var(--gold); }
+
+  .cover-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 13pt;
+    font-style: italic;
+    color: rgba(240,237,232,0.55);
+    margin-bottom: 56px;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 56px;
+  }
+
+  .cover-for {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 10px;
+  }
+
+  .cover-client {
+    font-family: 'Cinzel', serif;
+    font-size: 20pt;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--light);
+  }
+
+  .cover-client span {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .cover-badge {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0.45;
+  }
+
+  .cover-badge-line {
+    width: 48px;
+    height: 1px;
+    background: var(--slate);
+  }
+
+  .cover-badge-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 6pt;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════════════════════════════
+     PÁGINAS INTERIORES
+  ══════════════════════════════════════════════ */
+  .inner {
+    background: #F5F3EF;
+    padding: 18mm 18mm 14mm;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inner-dark {
+    background: var(--dark2);
+    padding: 18mm 18mm 14mm;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* header de sección */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10mm;
+    padding-bottom: 6mm;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .section-num {
+    font-family: 'Cinzel', serif;
+    font-size: 28pt;
+    font-weight: 300;
+    color: rgba(201,169,110,0.18);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    min-width: 42px;
+  }
+
+  .section-meta { flex: 1; }
+
+  .section-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 6pt;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14pt;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--dark);
+  }
+
+  .section-title-light { color: var(--light); }
+
+  /* ── Intro text ── */
+  .intro-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 14pt;
+    line-height: 1.65;
+    color: #2C3045;
+    margin-bottom: 8mm;
+  }
+
+  .intro-text-light {
+    color: rgba(240,237,232,0.75);
+  }
+
+  .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── Tarjetas de beneficios ── */
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin-bottom: 8mm;
+  }
+
+  .benefit-card {
+    background: white;
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 4px;
+    padding: 5mm 5.5mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .benefit-card-dark {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.12);
+  }
+
+  .benefit-icon {
+    font-size: 18pt;
+    margin-bottom: 3mm;
+    display: block;
+  }
+
+  .benefit-title {
+    font-family: 'Cinzel', serif;
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--dark);
+    margin-bottom: 2mm;
+  }
+
+  .benefit-title-light { color: var(--light); }
+
+  .benefit-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #5A5F72;
+  }
+
+  .benefit-body-light { color: rgba(240,237,232,0.55); }
+
+  /* ── Feature list ── */
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5mm;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.5mm;
+    padding: 3.5mm 4mm;
+    background: white;
+    border-radius: 3px;
+    border-left: 2px solid var(--gold);
+  }
+
+  .feature-item-dark {
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--gold);
+  }
+
+  .feature-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .feature-text {
+    flex: 1;
+  }
+
+  .feature-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 1px;
+  }
+
+  .feature-label-light { color: var(--light); }
+
+  .feature-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 6.5pt;
+    font-weight: 300;
+    color: #7A7F92;
+    line-height: 1.5;
+  }
+
+  .feature-desc-light { color: rgba(240,237,232,0.45); }
+
+  /* ── Comparativa ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6mm 0;
+  }
+
+  .compare-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3.5mm 4mm;
+    text-align: left;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .compare-table th:first-child { color: var(--dark); }
+  .compare-table th.col-old { color: var(--slate); }
+  .compare-table th.col-new { color: var(--gold); }
+
+  .compare-table td {
+    font-family: 'Inter', sans-serif;
+    font-size: 7pt;
+    font-weight: 300;
+    padding: 3mm 4mm;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    vertical-align: middle;
+    color: #3A3F52;
+  }
+
+  .compare-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+
+  .check { color: #4CAF50; font-size: 9pt; font-weight: 700; }
+  .cross { color: #aaa; font-size: 9pt; }
+
+  /* ── Quote destacado ── */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 5mm 6mm;
+    margin: 7mm 0;
+    background: rgba(201,169,110,0.06);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .quote-block-dark {
+    background: rgba(201,169,110,0.07);
+  }
+
+  .quote-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5pt;
+    font-style: italic;
+    color: #2C3045;
+    line-height: 1.6;
+    margin-bottom: 2mm;
+  }
+
+  .quote-text-light { color: rgba(240,237,232,0.85); }
+
+  .quote-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 6.5pt;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── Stat strip ── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 6mm 0;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    padding: 5mm 4mm;
+    text-align: center;
+    border-right: 1px solid rgba(201,169,110,0.15);
+    background: white;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-item-dark {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 18pt;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 2mm;
+  }
+
+  .stat-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 6pt;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  /* ── Use case chips ── */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+    margin: 4mm 0;
+  }
+
+  .chip {
+    font-family: 'Inter', sans-serif;
+    font-size: 6.5pt;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1.5mm 4mm;
+    border-radius: 20px;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold);
+    background: rgba(201,169,110,0.06);
+  }
+
+  /* ── GómezPlatero tag ── */
+  .gomez-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 3px;
+    padding: 2.5mm 4mm;
+    margin: 4mm 0;
+  }
+
+  .gomez-tag-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .gomez-tag-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 6.5pt;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CTA final ── */
+  .cta-block {
+    margin-top: auto;
+    padding-top: 8mm;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-contact {
+    font-family: 'Inter', sans-serif;
+    font-size: 7pt;
+    font-weight: 300;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  .cta-contact strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 9pt;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5mm;
+  }
+
+  .cta-watermark {
+    font-family: 'Cinzel', serif;
+    font-size: 7pt;
+    letter-spacing: 0.2em;
+    color: rgba(201,169,110,0.2);
+    text-transform: uppercase;
+  }
+
+  /* ── Page number ── */
+  .page-num {
+    position: absolute;
+    bottom: 8mm;
+    right: 18mm;
+    font-family: 'Inter', sans-serif;
+    font-size: 6pt;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: rgba(140,145,160,0.5);
+  }
+
+  .page-num-light { color: rgba(255,255,255,0.15); }
+
+  /* ── Screen mock ── */
+  .screen-mock {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    border: 1px solid rgba(201,169,110,0.2);
+    margin: 6mm 0;
+  }
+
+  .screen-bar {
+    background: #0A0E1A;
+    padding: 2.5mm 4mm;
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .screen-dots {
+    display: flex; gap: 2px;
+  }
+  .sdot {
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+
+  .screen-url {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    padding: 1mm 3mm;
+    font-family: 'Inter', sans-serif;
+    font-size: 5.5pt;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .screen-body {
+    background: #0F1525;
+    padding: 6mm;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4mm;
+    min-height: 42mm;
+  }
+
+  .mock-panel {
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    border: 1px solid rgba(201,169,110,0.08);
+    padding: 3mm;
+  }
+
+  .mock-title {
+    font-family: 'Cinzel', serif;
+    font-size: 5pt;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .mock-unit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5mm 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .mock-unit-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 5pt;
+    font-weight: 500;
+    color: rgba(240,237,232,0.7);
+  }
+
+  .mock-unit-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 4.5pt;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .mock-map {
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+    border: 1px solid rgba(201,169,110,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mock-map-label {
+    font-family: 'Cinzel', serif;
+    font-size: 6pt;
+    letter-spacing: 0.3em;
+    color: rgba(201,169,110,0.3);
+    text-transform: uppercase;
+  }
+
+  .mock-hotspot {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .mock-botbar {
+    background: #070B15;
+    padding: 2.5mm 5mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .mock-botbar-item {
+    font-family: 'Cinzel', serif;
+    font-size: 4pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .mock-botbar-item.active {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 0.5mm;
+  }
+
+  /* ── Two col layout ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7mm;
+    flex: 1;
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+  }
+
+  .col-divider {
+    width: 1px;
+    background: rgba(201,169,110,0.12);
+    align-self: stretch;
+  }
+
+  /* ── Small heading ── */
+  .small-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 8pt;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--dark);
+    text-transform: uppercase;
+    margin-bottom: 3mm;
+  }
+
+  .small-heading-light { color: var(--light); }
+
+  /* ── Body copy ── */
+  .body-copy {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #4A4F62;
+  }
+
+  .body-copy-light { color: rgba(240,237,232,0.6); }
+
+  /* ── Section divider ornament ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin: 5mm 0;
+  }
+
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3));
+  }
+
+  .ornament-line-r {
+    background: linear-gradient(90deg, rgba(201,169,110,0.3), transparent);
+  }
+
+  .ornament-diamond {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: 0.5;
+  }
+
+  /* ── Print ── */
+  @media print {
+    html, body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PORTADA
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-grid"></div>
+    <div class="cover-grad"></div>
+    <div class="cover-line-top"></div>
+
+    <div class="cover-content">
+      <div class="cover-eyebrow">Propuesta Comercial Confidencial</div>
+
+      <div class="cover-title">
+        Plataforma<br/>
+        <span>Interactiva</span><br/>
+        de Ventas
+      </div>
+
+      <div class="cover-subtitle">
+        La experiencia digital que transforma la forma de presentar y vender real estate de alta gama
+      </div>
+
+      <div class="cover-divider"></div>
+
+      <div class="cover-for">Presentado a</div>
+      <div class="cover-client">
+        LINK <span>CENTER</span>
+      </div>
+
+      <!-- mock arquitecto compartido -->
+      <div style="margin-top: 12mm; display: inline-flex; align-items: center; gap: 8px; background: rgba(201,169,110,0.08); border: 1px solid rgba(201,169,110,0.2); border-radius: 3px; padding: 3mm 6mm;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C9A96E;"></div>
+        <span style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A96E;">
+          Arquitectura · Gómez Platero · Validado en producción
+        </span>
+      </div>
+    </div>
+
+    <div class="cover-badge">
+      <div class="cover-badge-line"></div>
+      <div class="cover-badge-text">Plataforma desarrollada a medida · 2025–2026</div>
+      <div class="cover-badge-line"></div>
+    </div>
+
+    <span class="page-num page-num-light">—</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 2 — El problema que resolvemos
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Contexto</div>
+        <div class="section-title">El desafío de vender real estate premium hoy</div>
+      </div>
+    </div>
+
+    <p class="intro-text">
+      Los proyectos de alta gama como <span class="highlight">LinkCenter</span> no pueden competir con el mismo material con el que se vende un edificio convencional. Los inversores y compradores de este segmento exigen una experiencia proporcional al producto.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="stat-num">74%</div>
+        <div class="stat-label">de compradores premium investigan online antes de contactar</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">más tiempo en plataformas interactivas vs. PDF estáticos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60%</div>
+        <div class="stat-label">reducción en preguntas operativas al asesor comercial</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+38%</div>
+        <div class="stat-label">en conversión de consultas a reuniones calificadas</div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">
+        "En el segmento premium, el material de ventas ya no es un complemento, es parte del producto. El cómo se presenta define el qué se percibe."
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Herramienta de venta</th>
+          <th class="col-old">Método tradicional</th>
+          <th class="col-new">Plataforma interactiva</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Presentación del proyecto completo</td>
+          <td>PDF / PowerPoint estático</td>
+          <td><span class="check">✓</span> Experiencia inmersiva navegable</td>
+        </tr>
+        <tr>
+          <td>Recorrido visual del edificio</td>
+          <td>Renders impresos o email</td>
+          <td><span class="check">✓</span> Galería multimedia full-screen + 360°</td>
+        </tr>
+        <tr>
+          <td>Planos y disponibilidad</td>
+          <td>Excel actualizado manualmente</td>
+          <td><span class="check">✓</span> Masterplan interactivo con hotspots</td>
+        </tr>
+        <tr>
+          <td>Experiencia en sala de ventas</td>
+          <td>TV con PPT o video fijo</td>
+          <td><span class="check">✓</span> Kiosco táctil en pantalla completa</td>
+        </tr>
+        <tr>
+          <td>Envío a inversor remoto</td>
+          <td>Link de Dropbox + explicación</td>
+          <td><span class="check">✓</span> URL única, carga rápida, sin instalar nada</td>
+        </tr>
+        <tr>
+          <td>Actualización de contenido</td>
+          <td>Reenviar archivos manualmente</td>
+          <td><span class="check">✓</span> Deploy en minutos, URL no cambia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span class="page-num">01</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 3 — Qué es la plataforma
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-dark">
+    <div class="section-header">
+      <div class="section-num" style="color: rgba(201,169,110,0.2);">02</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">La solución</div>
+        <div class="section-title section-title-light">Qué es y cómo funciona</div>
+      </div>
+    </div>
+
+    <p class="intro-text intro-text-light">
+      Una <span class="highlight">aplicación web a medida</span>, diseñada desde cero para el proyecto, que funciona como sala de ventas digital y herramienta de presentación premium — accesible desde cualquier dispositivo, sin descargas, sin apps.
+    </p>
+
+    <!-- Mock de pantalla -->
+    <div class="screen-mock">
+      <div class="screen-bar">
+        <div class="screen-dots">
+          <div class="sdot" style="background:#FF5F57;"></div>
+          <div class="sdot" style="background:#FEBC2E;"></div>
+          <div class="sdot" style="background:#28C840;"></div>
+        </div>
+        <div class="screen-url">linkcenter-app.vercel.app &nbsp;|&nbsp; Sala de ventas digital · Link Center Asunción</div>
+      </div>
+      <div class="screen-body">
+        <div class="mock-panel">
+          <div class="mock-title">Unidades · Torre Res. A</div>
+          <div class="mock-unit-row">
+            <span class="mock-unit-name">Piso 12 · Tipo A</span>
+            <span class="mock-unit-price" style="color:#C9A96E;">USD 285k</span>
+          </div>
+          <div class="mock-unit-row">
+            <span class="mock-unit-name">Piso 14 · Tipo B</span>
+            <span class="mock-unit-price" style="color:#C9A96E;">USD 340k</span>
+          </div>
+          <div class="mock-unit-row">
+            <span class="mock-unit-name">Piso 18 · PH</span>
+            <span class="mock-unit-price" style="color:#C9A96E;">USD 680k</span>
+          </div>
+          <div class="mock-unit-row" style="border:none;">
+            <span class="mock-unit-name" style="color:rgba(255,255,255,0.25);">Piso 20 · PH</span>
+            <span class="mock-unit-price" style="color:rgba(255,255,255,0.2);">VENDIDO</span>
+          </div>
+        </div>
+        <div class="mock-map">
+          <div class="mock-hotspot" style="top: 30%; left: 40%;"></div>
+          <div class="mock-hotspot" style="top: 55%; left: 60%; opacity:0.4;"></div>
+          <div class="mock-hotspot" style="top: 70%; left: 30%; width:8px; height:8px; opacity:0.3;"></div>
+          <span class="mock-map-label">Masterplan · Av. Aviadores del Chaco</span>
+        </div>
+      </div>
+      <div class="mock-botbar">
+        <span class="mock-botbar-item active">El Proyecto</span>
+        <span class="mock-botbar-item">Residencial</span>
+        <span class="mock-botbar-item">Corporativo</span>
+        <span class="mock-botbar-item">Amenities</span>
+        <span class="mock-botbar-item">Multimedia</span>
+        <span class="mock-botbar-item">Contacto</span>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">Accesible desde navegador</span>
+      <span class="chip">Sin instalación</span>
+      <span class="chip">Mobile · Tablet · Desktop</span>
+      <span class="chip">Kiosco sala de ventas</span>
+      <span class="chip">Link compartible por WhatsApp</span>
+      <span class="chip">Actualización en tiempo real</span>
+    </div>
+
+    <div class="gomez-tag">
+      <div class="gomez-tag-dot"></div>
+      <span class="gomez-tag-text">Arquitectura Gómez Platero · Ya utilizada en Château Residences Punta del Este · En producción</span>
+    </div>
+
+    <span class="page-num page-num-light">02</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 4 — Funcionalidades clave
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Funcionalidades</div>
+        <div class="section-title">Lo que incluye la plataforma</div>
+      </div>
+    </div>
+
+    <p class="intro-text" style="margin-bottom: 5mm;">
+      Cada módulo se diseña y configura según el proyecto. <span class="highlight">Para LinkCenter</span>, la plataforma integraría los tres componentes del desarrollo — residencial, corporativo y comercial — en una sola experiencia.
+    </p>
+
+    <ul class="feature-list">
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Masterplan interactivo con hotspots</div>
+          <div class="feature-desc">Vista aérea o planta del desarrollo con zonas clicables: Torre Corporativa, Torres Residenciales, Promenade Comercial, Amenities. Cada hotspot despliega información, planos y disponibilidad del área correspondiente.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Panel de unidades con filtros y planos por piso</div>
+          <div class="feature-desc">Listado navegable de unidades residenciales y plantas corporativas: superficie, tipología, precio, disponibilidad. Plano de cada unidad visible al instante. Actualizable sin tocar el código.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Galería multimedia full-screen</div>
+          <div class="feature-desc">Secciones separadas: Video, Edificio, Amenities, Residencias, Zonas Comunes, Promenade. Cada imagen en pantalla completa con navegación tipo swipe (Instagram). Optimizada para pantallas grandes y móviles.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Tour virtual 360°</div>
+          <div class="feature-desc">Recorrido inmersivo integrado con imágenes panorámicas del edificio, lobby, amenities y vistas desde los pisos. Sin depender de plataformas externas — imágenes alojadas directamente en el servidor del proyecto.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Sección "El Proyecto" con información de inversión</div>
+          <div class="feature-desc">Panel informativo sobre el proyecto, el fondo administrado por CADIEM, retorno proyectado, LEED Gold, WELL Building, ubicación estratégica en Av. Aviadores del Chaco.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Modo pantalla completa para sala de ventas</div>
+          <div class="feature-desc">Un botón convierte la app en kiosco de sala: barra de navegación del browser desaparece, contenido ocupa 100% de la pantalla. Ideal para pantallas táctiles, televisores o presentaciones en sala.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Cursor premium y sonidos de interfaz</div>
+          <div class="feature-desc">Cursor personalizado con emblema del proyecto. Efectos sonoros elegantes en cada interacción — apertura de paneles, navegación, selección de unidades — que refuerzan la experiencia de lujo.</div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <div class="feature-label">Identidad visual 100% propia de LinkCenter</div>
+          <div class="feature-desc">Paleta de colores, tipografía, logo, fotografías y tono del proyecto se integran completamente. No es una plantilla — es la identidad de LinkCenter construida en cada pantalla.</div>
+        </div>
+      </li>
+    </ul>
+
+    <span class="page-num">03</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 5 — Beneficios para el equipo comercial
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-dark">
+    <div class="section-header">
+      <div class="section-num" style="color: rgba(201,169,110,0.2);">04</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Beneficios</div>
+        <div class="section-title section-title-light">Por qué conviene para LinkCenter específicamente</div>
+      </div>
+    </div>
+
+    <p class="intro-text intro-text-light" style="margin-bottom: 6mm;">
+      LinkCenter es un desarrollo de escala institucional con tres componentes distintos, perfil de inversor sofisticado y arquitectura de primer nivel. La plataforma interactiva se adapta exactamente a ese perfil.
+    </p>
+
+    <div class="benefit-grid">
+      <div class="benefit-card benefit-card-dark">
+        <span class="benefit-icon">🏙️</span>
+        <div class="benefit-title benefit-title-light">Tres componentes, una sola experiencia</div>
+        <div class="benefit-body benefit-body-light">Torre Corporativa, Torres Residenciales y Promenade Comercial conviven en un masterplan interactivo. El inversor explora cada componente por separado sin perder la visión del conjunto.</div>
+      </div>
+      <div class="benefit-card benefit-card-dark">
+        <span class="benefit-icon">📊</span>
+        <div class="benefit-title benefit-title-light">Material a la altura del fondo de inversión</div>
+        <div class="benefit-body benefit-body-light">Con CADIEM como administrador y perfil de inversión en dólares, los materiales de venta deben estar al nivel institucional. La plataforma posiciona LinkCenter como un activo de primer mundo.</div>
+      </div>
+      <div class="benefit-card benefit-card-dark">
+        <span class="benefit-icon">🌍</span>
+        <div class="benefit-title benefit-title-light">Alcance a inversores internacionales</div>
+        <div class="benefit-body benefit-body-light">La URL del proyecto puede compartirse desde cualquier lugar — una reunión en Buenos Aires, un email a Miami, un QR en una feria inmobiliaria en Madrid. Sin necesidad de estar presencialmente.</div>
+      </div>
+      <div class="benefit-card benefit-card-dark">
+        <span class="benefit-icon">⚡</span>
+        <div class="benefit-title benefit-title-light">Actualización inmediata de disponibilidad</div>
+        <div class="benefit-body benefit-body-light">Cuando se vende una unidad, se actualiza en minutos. Todos los asesores y todos los clientes ven siempre el mismo estado real del proyecto. Sin versiones desactualizadas circulando.</div>
+      </div>
+    </div>
+
+    <div class="quote-block quote-block-dark">
+      <div class="quote-text quote-text-light">
+        "Gómez Platero ya acompañó el desarrollo de esta tecnología en el proyecto Château Residences de Punta del Este. LinkCenter parte con la ventaja de una plataforma ya probada en producción, con los mismos estándares arquitectónicos."
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top: 4mm;">
+      <div class="col-stack">
+        <div class="small-heading small-heading-light">Para el equipo comercial</div>
+        <ul class="feature-list">
+          <li class="feature-item feature-item-dark" style="background: rgba(255,255,255,0.03); border-color: var(--gold);">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-label feature-label-light">Reuniones más cortas, más efectivas</div>
+              <div class="feature-desc feature-desc-light">El cliente llega ya habiendo explorado el proyecto. Las preguntas son más concretas y calificadas.</div>
+            </div>
+          </li>
+          <li class="feature-item feature-item-dark" style="background: rgba(255,255,255,0.03); border-color: var(--gold);">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-label feature-label-light">Sala de ventas digital 24/7</div>
+              <div class="feature-desc feature-desc-light">La plataforma trabaja cuando el asesor no puede — fines de semana, husos horarios distintos, fuera del horario laboral.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="col-stack">
+        <div class="small-heading small-heading-light">Para la imagen del proyecto</div>
+        <ul class="feature-list">
+          <li class="feature-item feature-item-dark" style="background: rgba(255,255,255,0.03); border-color: var(--gold);">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-label feature-label-light">Primer contacto inmaculado</div>
+              <div class="feature-desc feature-desc-light">El comprador experimenta el nivel de LinkCenter desde el primer clic. La presentación es consistente con la escala del desarrollo.</div>
+            </div>
+          </li>
+          <li class="feature-item feature-item-dark" style="background: rgba(255,255,255,0.03); border-color: var(--gold);">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-label feature-label-light">Diferenciación total en el mercado PY</div>
+              <div class="feature-desc feature-desc-light">Ningún proyecto en Paraguay ofrece hoy este nivel de presentación digital. LinkCenter se posiciona como un referente regional.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="page-num page-num-light">04</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 6 — Casos de uso reales
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Aplicación práctica</div>
+        <div class="section-title">Cómo se usa en la práctica</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="flex: 0; gap: 5mm; margin-bottom: 6mm;">
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">🖥️ &nbsp;Sala de ventas presencial</div>
+        <p class="body-copy" style="margin-bottom: 3mm;">La plataforma corre en modo kiosco en una pantalla grande o touch. El asesor navega junto al cliente: explora el masterplan, abre el piso del interés, muestra los renders del lobby, lanza el tour 360° del penthouse.</p>
+        <div class="chip-row">
+          <span class="chip">Pantalla táctil</span>
+          <span class="chip">Presentación TV</span>
+          <span class="chip">Tablet para el asesor</span>
+        </div>
+      </div>
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">📱 &nbsp;Envío a inversor remoto</div>
+        <p class="body-copy" style="margin-bottom: 3mm;">El asesor envía el link por WhatsApp o email. El inversor en Buenos Aires, Miami o Madrid abre la URL en su celular y explora el proyecto completo: renders, planos, disponibilidad y el proyecto de inversión — en dos minutos.</p>
+        <div class="chip-row">
+          <span class="chip">WhatsApp</span>
+          <span class="chip">Email</span>
+          <span class="chip">QR en ferias</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line ornament-line-r"></div>
+    </div>
+
+    <div class="two-col" style="flex: 0; gap: 5mm; margin-bottom: 6mm;">
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">🎥 &nbsp;Evento de lanzamiento</div>
+        <p class="body-copy" style="margin-bottom: 3mm;">La plataforma proyectada en el evento de lanzamiento del proyecto — en lugar de un PPT estático, los invitados ven una experiencia inmersiva con video, renders y el masterplan interactivo en tiempo real.</p>
+        <div class="chip-row">
+          <span class="chip">Evento de lanzamiento</span>
+          <span class="chip">Road show inversores</span>
+        </div>
+      </div>
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">🌐 &nbsp;Web pública del proyecto</div>
+        <p class="body-copy" style="margin-bottom: 3mm;">La plataforma puede funcionar también como sitio web público del proyecto, reemplazando un sitio estático convencional. El mismo material se convierte en punto de entrada digital del proyecto para el mercado.</p>
+        <div class="chip-row">
+          <span class="chip">Dominio propio</span>
+          <span class="chip">SEO básico</span>
+          <span class="chip">Formulario contacto</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line ornament-line-r"></div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">
+        "La misma plataforma que el asesor usa en sala con el cliente, el inversor la explora desde su celular esa noche — y toma la decisión de compra."
+      </div>
+    </div>
+
+    <div class="stat-strip" style="margin-top: 6mm;">
+      <div class="stat-item">
+        <div class="stat-num" style="font-size: 14pt;">A4</div>
+        <div class="stat-label">Semanas desde kick-off hasta primera versión publicada</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Actualizaciones incluidas durante el proceso de venta</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">URL única para todo el equipo comercial y los inversores</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Apps que instalar · funciona desde cualquier navegador</div>
+      </div>
+    </div>
+
+    <span class="page-num">05</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 7 — Proceso y próximos pasos
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Proceso</div>
+        <div class="section-title">De la propuesta al lanzamiento</div>
+      </div>
+    </div>
+
+    <p class="intro-text" style="margin-bottom: 6mm;">
+      El proceso es simple, iterativo y completamente guiado. LinkCenter aporta los materiales del proyecto; nosotros nos encargamos de la implementación completa.
+    </p>
+
+    <!-- Timeline -->
+    <div style="position: relative; padding-left: 8mm; margin-bottom: 7mm;">
+      <div style="position: absolute; left: 3.5mm; top: 4mm; bottom: 4mm; width: 1px; background: linear-gradient(to bottom, var(--gold), rgba(201,169,110,0.1));"></div>
+
+      <!-- Step 1 -->
+      <div style="position: relative; margin-bottom: 5mm; padding-left: 6mm;">
+        <div style="position: absolute; left: -5mm; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); border: 2px solid white; box-shadow: 0 0 0 2px var(--gold);"></div>
+        <div style="display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1.5mm;">
+          <span style="font-family: 'Cinzel', serif; font-size: 6.5pt; color: var(--gold); letter-spacing: 0.2em;">SEMANA 1</span>
+          <span class="small-heading" style="margin: 0; font-size: 8pt;">Kick-off y entrega de materiales</span>
+        </div>
+        <p class="body-copy">Reunión inicial para definir la estructura de la plataforma según los componentes del proyecto. LinkCenter entrega renders, video, planos, logo, paleta y textos. Se acuerda el mapa de contenidos.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="position: relative; margin-bottom: 5mm; padding-left: 6mm;">
+        <div style="position: absolute; left: -5mm; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: white; border: 2px solid var(--gold);"></div>
+        <div style="display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1.5mm;">
+          <span style="font-family: 'Cinzel', serif; font-size: 6.5pt; color: var(--gold); letter-spacing: 0.2em;">SEMANA 2–3</span>
+          <span class="small-heading" style="margin: 0; font-size: 8pt;">Primera versión funcional</span>
+        </div>
+        <p class="body-copy">Desarrollo de la plataforma con la identidad visual de LinkCenter: masterplan, galería, panel de unidades, tour 360°. Se publica en URL privada para revisión interna del equipo.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="position: relative; margin-bottom: 5mm; padding-left: 6mm;">
+        <div style="position: absolute; left: -5mm; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: white; border: 2px solid var(--gold);"></div>
+        <div style="display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1.5mm;">
+          <span style="font-family: 'Cinzel', serif; font-size: 6.5pt; color: var(--gold); letter-spacing: 0.2em;">SEMANA 3–4</span>
+          <span class="small-heading" style="margin: 0; font-size: 8pt;">Revisión y ajustes</span>
+        </div>
+        <p class="body-copy">Ronda de feedback con el equipo comercial y de marketing. Ajustes de contenido, orden de secciones, textos y diseño. Sin límite de iteraciones dentro del alcance acordado.</p>
+      </div>
+
+      <!-- Step 4 -->
+      <div style="position: relative; padding-left: 6mm;">
+        <div style="position: absolute; left: -5mm; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: white; border: 2px solid var(--gold);"></div>
+        <div style="display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1.5mm;">
+          <span style="font-family: 'Cinzel', serif; font-size: 6.5pt; color: var(--gold); letter-spacing: 0.2em;">SEMANA 4–5</span>
+          <span class="small-heading" style="margin: 0; font-size: 8pt;">Lanzamiento en dominio propio</span>
+        </div>
+        <p class="body-copy">Publicación en el dominio de LinkCenter (ej. app.linkcenter.com.py), configuración de CDN para carga rápida internacional. Capacitación al equipo comercial en el uso de la plataforma.</p>
+      </div>
+    </div>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line ornament-line-r"></div>
+    </div>
+
+    <div class="two-col" style="flex: 0; gap: 5mm; margin-top: 3mm;">
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">Lo que aporta LinkCenter</div>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Renders e imágenes del proyecto</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Video institucional o de obra (si existe)</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Planos por piso y de unidades</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Logo, paleta de colores y manual de marca</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Lista de unidades con precios y disponibilidad</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="small-heading" style="margin-bottom: 3mm;">Lo que nos encargamos nosotros</div>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Desarrollo completo de la plataforma</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Diseño UI adaptado a la identidad de LinkCenter</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Optimización de imágenes y performance</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Publicación, dominio y hosting</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"></div>
+            <div class="feature-text">
+              <div class="feature-desc" style="color: #4A4F62;">Soporte y actualizaciones post-lanzamiento</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="page-num">07</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG — Inversión
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Inversión</div>
+        <div class="section-title">Propuesta económica</div>
+      </div>
+    </div>
+
+    <!-- ── OPCIÓN A: Solo plataforma ── -->
+    <div style="margin-bottom: 7mm;">
+      <div style="background: var(--dark); border-radius: 5px 5px 0 0; padding: 4mm 6mm;">
+        <div style="font-family: 'Cinzel', serif; font-size: 10pt; font-weight: 400; color: white; letter-spacing: 0.08em; margin-bottom: 1.5mm;">Showroom Virtual</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.1em;">Plataforma UX/UI con contenido del cliente</div>
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid rgba(201,169,110,0.15); border-top: none;">
+        <thead>
+          <tr style="background: rgba(201,169,110,0.06); border-bottom: 1px solid rgba(201,169,110,0.2);">
+            <th style="font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dark); padding: 3mm 5mm; text-align: left;">Incluye</th>
+            <th style="font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dark); padding: 3mm 5mm; text-align: center; width: 25mm;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Plataforma de ventas completa — UI/UX y diseño web</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 11pt; padding: 3mm 5mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Integración de todo el contenido entregado por el cliente</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 11pt; padding: 3mm 5mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Plantas de venta de los pisos (material del cliente)</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 11pt; padding: 3mm 5mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Tours 360°, videos e imágenes (material del cliente)</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 11pt; padding: 3mm 5mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(201,169,110,0.15);">
+            <td style="padding: 3mm 5mm;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 400; color: #3A3F52; margin-bottom: 1px;">Suscripción mensual — mantenimiento de plataforma</div>
+              <div style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 300; color: #9A9FAF; line-height: 1.5;">Solo mantenimiento y funcionamiento. No incluye producción de imágenes ni trabajos externos. Mínimo 3 meses.</div>
+            </td>
+            <td style="text-align: center; color: #4CAF50; font-size: 11pt; padding: 3mm 5mm;">✓</td>
+          </tr>
+          <tr style="background: rgba(201,169,110,0.04); border-bottom: 1px solid rgba(201,169,110,0.12);">
+            <td colspan="2" style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); padding: 2.5mm 5mm;">Precios</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Inversión única</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 10pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 5mm;">$11,000</td>
+          </tr>
+          <tr>
+            <td style="font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 300; color: #3A3F52; padding: 3mm 5mm;">Suscripción mensual</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 10pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 5mm;">$500<span style="font-size: 7pt; font-weight: 300;">/mes</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 300; color: #9A9FAF; padding: 2mm 0; letter-spacing: 0.05em;">* Precios expresados en USD. Suscripción mensual incluye actualización de contenido (imágenes y textos).</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PÁG — Inversión (Planes con producción)
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num" style="color: rgba(201,169,110,0.12);">08</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Inversión · Alternativa</div>
+        <div class="section-title">Con producción de contenido incluida</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2mm;">
+      <div style="background: var(--dark); border-radius: 5px 5px 0 0; padding: 4mm 6mm;">
+        <div style="font-family: 'Cinzel', serif; font-size: 10pt; font-weight: 400; color: white; letter-spacing: 0.08em; margin-bottom: 1.5mm;">Showroom Virtual</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.1em;">Producción de contenido + plataforma UX/UI + mantenimiento</div>
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid rgba(201,169,110,0.15); border-top: none; font-size: 7pt;">
+        <thead>
+          <tr style="background: rgba(201,169,110,0.06); border-bottom: 1px solid rgba(201,169,110,0.2);">
+            <th style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dark); padding: 2.5mm 4mm; text-align: left; width: 45%;">Insumo</th>
+            <th style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); padding: 2.5mm 3mm; text-align: center;">Lite</th>
+            <th style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); padding: 2.5mm 3mm; text-align: center;">Medium</th>
+            <th style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); padding: 2.5mm 3mm; text-align: center;">Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Plataforma de ventas — UI/UX y diseño web</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #6A7090; padding: 2.5mm 3mm;">Base</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #6A7090; padding: 2.5mm 3mm;">Completa</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 500; color: var(--gold); padding: 2.5mm 3mm;">Completa +<br/>diferencial</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Plantas de venta de los pisos</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6pt; color: #C9A96E; padding: 2.5mm 3mm;">Lineal<br/>anteproyecto</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6pt; color: #C9A96E; padding: 2.5mm 3mm;">Lineal<br/>anteproyecto</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6pt; color: #4CAF50; font-weight: 500; padding: 2.5mm 3mm;">✓ Renderizada</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Imágenes exteriores</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">1</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">3</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">5</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Imágenes aéreas</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #AAAAAA; padding: 2.5mm 3mm;">—</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">2</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">3</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Imágenes interiores — aptos</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">4</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">12</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">20</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Imágenes interiores — amenities</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">2</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">6</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">10</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Imágenes adicionales tipo stock</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">5</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">10</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">20</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Cinemagraphs</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">3</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">10</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">20</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Animación 1:30 min</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #AAAAAA; padding: 2.5mm 3mm;">—</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">1</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">2</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Tours 360°</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">2</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; color: #3A3F52; padding: 2.5mm 3mm;">8</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">16</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Videos y fotos entregados por el cliente</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 2.5mm 4mm;">Mantenimiento anual</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+            <td style="text-align: center; color: #4CAF50; font-size: 10pt; padding: 2.5mm 3mm;">✓</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(201,169,110,0.15);">
+            <td style="padding: 2.5mm 4mm;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: #3A3F52; margin-bottom: 1px;">Suscripción mensual — mantenimiento de plataforma</div>
+              <div style="font-family: 'Inter', sans-serif; font-size: 5.5pt; font-weight: 300; color: #9A9FAF; line-height: 1.5;">Solo mantenimiento. No incluye producción de imágenes ni trabajos externos. Mínimo 3 meses.</div>
+            </td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 300; color: #6A7090; padding: 2.5mm 3mm;">2 actualizaciones</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 300; color: #6A7090; padding: 2.5mm 3mm;">4 actualizaciones</td>
+            <td style="text-align: center; font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 600; color: var(--gold); padding: 2.5mm 3mm;">Ilimitadas</td>
+          </tr>
+          <tr style="background: rgba(201,169,110,0.04); border-bottom: 1px solid rgba(201,169,110,0.12);">
+            <td colspan="4" style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); padding: 2.5mm 4mm;">Precios</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 3mm 4mm;">Inversión única</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 3mm;">$15,000</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 3mm;">$23,000</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 600; color: var(--gold); text-align: center; padding: 3mm 3mm;">$35,000</td>
+          </tr>
+          <tr>
+            <td style="font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 300; color: #3A3F52; padding: 3mm 4mm;">Suscripción mensual</td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 3mm;">$250<span style="font-size: 6.5pt; font-weight: 300;">/mes</span></td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 500; color: var(--gold); text-align: center; padding: 3mm 3mm;">$500<span style="font-size: 6.5pt; font-weight: 300;">/mes</span></td>
+            <td style="font-family: 'Cinzel', serif; font-size: 9.5pt; font-weight: 600; color: var(--gold); text-align: center; padding: 3mm 3mm;">$1,000<span style="font-size: 6.5pt; font-weight: 300;">/mes</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 300; color: #9A9FAF; padding: 2mm 0; letter-spacing: 0.05em;">* Precios expresados en USD. Suscripción mensual incluye actualización de contenido (imágenes y textos).</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁG 9 — Cierre
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover" style="justify-content: flex-start; padding-top: 0;">
+    <div class="cover-grid"></div>
+    <div class="cover-grad"></div>
+    <div class="cover-line-top"></div>
+
+    <!-- Contenido superior centrado -->
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 0 35mm; text-align: center;">
+      <div class="cover-eyebrow">Próximo paso</div>
+
+      <div style="font-family: 'Cinzel', serif; font-size: 22pt; font-weight: 300; color: white; line-height: 1.25; margin-bottom: 10mm; letter-spacing: 0.04em;">
+        Agendar una<br/>
+        <span style="color: var(--gold);">demostración en vivo</span>
+      </div>
+
+      <div style="font-family: 'EB Garamond', serif; font-size: 12pt; font-style: italic; color: rgba(240,237,232,0.55); line-height: 1.65; margin-bottom: 12mm; max-width: 120mm;">
+        La mejor manera de entender el impacto de la plataforma es verla funcionar. Proponemos una sesión de 30 minutos donde mostramos la plataforma de Château Residences en vivo y conversamos sobre la adaptación para LinkCenter.
+      </div>
+
+    </div>
+
+    <!-- Pie de página con info del proyecto de referencia -->
+    <div style="width: 100%; position: relative; z-index: 2; border-top: 1px solid rgba(201,169,110,0.12); padding: 5mm 18mm; display: flex; align-items: center; justify-content: space-between;">
+      <div style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 300; letter-spacing: 0.15em; color: rgba(154,150,144,0.4); text-transform: uppercase; line-height: 1.8;">
+        Referencia en producción<br/>
+        <span style="color: rgba(201,169,110,0.5);">Fendi Château Residences · Punta del Este, Uruguay</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4mm; opacity: 0.3;">
+        <div style="width: 30px; height: 1px; background: var(--slate);"></div>
+        <span style="font-family: 'Cinzel', serif; font-size: 6pt; letter-spacing: 0.3em; color: var(--slate); text-transform: uppercase;">Arquitectura Gómez Platero</span>
+        <div style="width: 30px; height: 1px; background: var(--slate);"></div>
+      </div>
+      <div style="font-family: 'Inter', sans-serif; font-size: 6pt; font-weight: 300; letter-spacing: 0.15em; color: rgba(154,150,144,0.4); text-transform: uppercase; text-align: right; line-height: 1.8;">
+        Documento confidencial<br/>
+        <span style="color: rgba(154,150,144,0.3);">Junio 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
